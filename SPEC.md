@@ -42,7 +42,7 @@ the target call is `view("orders.index", data)`.
 </x-layout>
 ```
 
-Reuse Blade's directive and tag names with a documented expression subset.
+Use `@directive` and `<x-component>` names with a documented expression subset.
 Use `order.reference` for fields supplied by Rust. Quoted props such as
 `title="Orders"` are literals, and `:order="order"` binds an expression.
 Document the rules for truthiness, missing values, scope, and whitespace.
@@ -51,7 +51,7 @@ scope.
 
 | Behavior | Delivery |
 | --- | --- |
-| Escaped interpolation, Blade comments, and literal directive escaping | First render |
+| Escaped interpolation, template comments, and literal directive escaping | First render |
 | `@if`, `@elseif`, `@else`, `@foreach`, `@forelse`, and basic loop metadata | First render |
 | Components, literal and bound props, default and named slots, and HTML attribute merging | Components and layouts |
 | `@include`, `@extends`, `@section`, and `@yield` | Components and layouts |
@@ -90,9 +90,6 @@ scope.
 - Define lookup and scoping for components, props, slots, includes, and
   layouts. Resolve templates through registered roots or embedded sources
   and detect dependency cycles.
-- Compare rendered HTML from paired Sword and Blade fixtures for the
-  behaviors in scope. Cover nested slots, prop defaults, attribute
-  precedence, and inheritance. Use PHP only to run the reference fixtures.
 
 ### 4. Complete the Laravel adapter
 
@@ -124,6 +121,5 @@ scope.
 
 ## References
 
-- [Laravel Blade](https://laravel.com/php/docs/blade)
 - [Laravel Rust templates](https://laravel.com/rust/docs/templates)
 - [MiniJinja public API](https://docs.rs/minijinja/latest/minijinja/)
