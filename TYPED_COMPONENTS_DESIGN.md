@@ -1,8 +1,10 @@
 # Typed components: design proposal
 
-Status: **proposal, nothing implemented.** It answers the Milestone 3 roadmap item "investigate
-Rust-native typed or class-like components". It needs your decisions (see the end) before any
-code is written.
+Status: **implemented** with the decisions recorded at the end. Differences from this proposal:
+registration returns `Result<Self, ComponentError>`; render-time failures are ordinary located
+render errors rather than a new `Error::Component` variant; strict attributes are the
+`STRICT_ATTRIBUTES` associated const; a literal-named `<x-dynamic-component>` is typed and a
+runtime name that resolves to a typed component is an error.
 
 ## What problem this solves
 
@@ -166,3 +168,8 @@ component, so a component cannot read the session or database; pass what it need
    mode, or strict by default?
 3. Literal numbers: require `:size="3"` (proposed) or coerce `size="3"`?
 4. Is a per-engine adapter cache, replacing the process-wide one, acceptable?
+
+## Decisions taken
+
+1. Props-struct design. 2. Unknown attributes become attributes, with opt-in strictness. 3. Literals are
+not coerced. 4. Per-engine adapter cache.
